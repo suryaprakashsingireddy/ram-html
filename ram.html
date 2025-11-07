@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Basic HTML Starter</title>
+
+  <!-- simple internal CSS for quick styling -->
+  <style>
+    :root {
+      --bg: #f7fafc;
+      --card: #ffffff;
+      --accent: #2563eb;
+      --muted: #6b7280;
+      --radius: 10px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px;
+      background: linear-gradient(180deg, var(--bg), #e6eefb);
+      color: #111827;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 820px;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: 0 6px 20px rgba(2,6,23,0.08);
+      padding: 28px;
+    }
+
+    h1 { margin-top: 0; color: var(--accent); }
+    p { color: var(--muted); line-height: 1.5; }
+
+    .row { display: flex; gap: 16px; flex-wrap: wrap; }
+    .card {
+      background: #fafafa;
+      border-radius: 8px;
+      padding: 14px;
+      flex: 1 1 240px;
+      min-width: 200px;
+      box-shadow: 0 2px 8px rgba(13,18,25,0.04);
+    }
+
+    img.example {
+      max-width: 100%;
+      border-radius: 6px;
+      display:block;
+      margin: 8px 0;
+    }
+
+    form input, form button {
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid #e5e7eb;
+      font-size: 15px;
+    }
+
+    form input { width: calc(100% - 26px); margin-bottom: 8px; }
+    form button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    footer { margin-top: 18px; color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main class="container" role="main">
+    <h1>Basic HTML Starter</h1>
+    <p>This is a minimal starter page demonstrating structure, styling, and common elements.</p>
+
+    <section class="row" aria-labelledby="examples">
+      <div class="card" id="examples">
+        <h2>Text & Links</h2>
+        <p>Paragraphs are wrapped in <code>&lt;p&gt;</code>. Use <a href="https://developer.mozilla.org/" target="_blank" rel="noopener">links</a> to external resources.</p>
+        <p><strong>Tip:</strong> keep content semantic with headings, lists, and sections.</p>
+      </div>
+
+      <div class="card">
+        <h2>Image</h2>
+        <p>An example image (use your own src):</p>
+        <img class="example" src="https://via.placeholder.com/640x320.png?text=Example+Image" alt="Example placeholder">
+      </div>
+
+      <div class="card">
+        <h2>Form</h2>
+        <form id="sampleForm" onsubmit="event.preventDefault(); alert('Submitted: ' + document.getElementById('name').value);">
+          <input id="name" name="name" type="text" placeholder="Your name" required>
+          <br>
+          <button type="submit">Submit</button>
+        </form>
+      </div>
+    </section>
+
+    <section style="margin-top:18px;">
+      <h2>List Example</h2>
+      <ul>
+        <li>Semantic HTML structure</li>
+        <li>Accessible forms and labels</li>
+        <li>Responsive layout using flexbox</li>
+      </ul>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Your Name — Built with basic HTML
+    </footer>
+  </main>
+
+  <script>
+    // small JS helper to fill the year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
